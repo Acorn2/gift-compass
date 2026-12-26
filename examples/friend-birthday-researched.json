@@ -1,0 +1,203 @@
+{
+  "version": 2,
+  "request": {
+    "recipient_relation": "认识多年的朋友",
+    "occasion": "朋友生日",
+    "gift_purpose": "祝福并表达长期友谊",
+    "budget_range": "200-400元",
+    "time_available": "一周",
+    "location_context": "中国大陆，城市生活",
+    "recipient_profile": "喜欢摄影和周末散步，偏低调",
+    "known_preferences": [
+      "摄影",
+      "散步",
+      "低调实用"
+    ],
+    "avoidances": [
+      "不希望太贵",
+      "不喜欢公开惊喜"
+    ],
+    "style_preference": [
+      "实用",
+      "有一点纪念感"
+    ]
+  },
+  "headline": "先确认朋友愿意翻看纸质摄影集，再选一本图像为主的作品集；不用猜器材型号，也不假定已有共同照片。",
+  "decision_status": "provisional",
+  "primary": {
+    "name": "摄影作品集与一张手写卡",
+    "items": [
+      {
+        "name": "图像为主的摄影作品集",
+        "quantity": "1册",
+        "role": "送给朋友的主礼；题材先确认",
+        "budget_yuan": 150
+      },
+      {
+        "name": "手写生日卡",
+        "quantity": "1张",
+        "role": "表达祝福，私下交付",
+        "budget_yuan": 10
+      }
+    ],
+    "total_budget_yuan": 160,
+    "why_fit": "摄影是已知兴趣，低调的纸质作品集可私下送出；相较相机配件，不依赖器材型号，相较共同照片册，不需要假定你们已有可用照片。是否喜欢纸质作品集仍要确认。",
+    "best_for": "朋友愿意翻看纸质摄影集，并且能确认感兴趣的摄影题材和未拥有同一本书。",
+    "conditions": [
+      "今天只问一个关键问题：朋友是否喜欢翻纸质摄影集？若喜欢，再确认题材与已有书；不喜欢则切换到已确认有需要的随身小包。"
+    ],
+    "preparation": [
+      "今天先确认纸质摄影集的接受程度，不把摄影兴趣自动等同于阅读兴趣。",
+      "喜欢时，围绕对方自己提过的摄影题材选图像为主的一册，确认未重复；一周内来不及则不做生日当天必达承诺。",
+      "生日当天私下送出，卡片只表达祝福，不编造共同经历。"
+    ],
+    "risks": [
+      "只有一篇媒体专题提供类别线索，不是独立亲历共识，也不能证明朋友会喜欢。",
+      "150元是规划预留，没有核对具体书目、公开标价或制作完成时间。"
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "共同照片小册",
+      "items": [
+        {
+          "name": "共同照片纪念小册",
+          "quantity": "1本，约12页",
+          "role": "送给朋友的主礼",
+          "budget_yuan": 120
+        },
+        {
+          "name": "手写生日卡",
+          "quantity": "1张",
+          "role": "说明照片背后的回忆",
+          "budget_yuan": 10
+        }
+      ],
+      "total_budget_yuan": 130,
+      "why_fit": "朋友喜欢摄影、偏低调，也不喜欢公开惊喜；若有合适的共同照片，小册可以把摄影兴趣与私人纪念结合起来。现有信息并不能证明你们一起散过步或已有照片。",
+      "best_for": "你手头已有对方愿意保留的共同照片，并且朋友接受私人纪念物。",
+      "conditions": [
+        "先确认有可用照片，以及朋友愿意保留纸质影像；未经同意不使用或公开他人照片。"
+      ],
+      "preparation": [
+        "今天先确认可用照片和朋友对纸质照片的接受程度；若没有照片或不愿保留纸质影像，切换到已确认有需要的随身小包。",
+        "有照片时选8–12张，确认尺寸、裁切和排版；最迟提前三天核对制作与交付时间，来不及则不承诺生日当天送出。",
+        "生日当天私下送出；只用现有素材写一两句具体回忆，不安排公开展示。"
+      ],
+      "risks": [
+        "是否有共同照片、是否愿意保留纸质影像均未知，确认前不能直接开始制作。",
+        "印制条件与完成时间需要另行核对；130元只是预留额度。"
+      ]
+    },
+    {
+      "name": "散步摄影随身包",
+      "items": [
+        {
+          "name": "轻便防水随身小包",
+          "quantity": "1只",
+          "role": "散步摄影时装随身物品",
+          "budget_yuan": 260
+        },
+        {
+          "name": "手写生日卡",
+          "quantity": "1张",
+          "role": "说明选择原因",
+          "budget_yuan": 20
+        }
+      ],
+      "total_budget_yuan": 280,
+      "why_fit": "朋友常散步并拍照；如果她缺轻便小包，这件物品会比未知型号的摄影配件更容易使用。",
+      "best_for": "已确认朋友没有类似小包，也接受这种偏实用的生日礼物。",
+      "conditions": [
+        "先确认她没有同类物品，且容量和背法符合习惯。"
+      ],
+      "preparation": [
+        "核对常带物品的体积与朋友平时用包方式。"
+      ],
+      "risks": [
+        "已有类似包或审美不合时容易闲置。"
+      ]
+    }
+  ],
+  "decision": {
+    "why_primary": "目前只知道朋友喜欢摄影和散步，不能假定有共同照片或缺哪件器材。作品集少一个共同素材的前提，因此在确认愿意翻看后作为首选；照片册留给有照片且接受私人纪念物的情况，随身小包留给确认缺同类物品的情况。",
+    "research_synthesis": "开放网页研究带出了摄影作品集、摄影包和配件等方向；媒体专题有商业合作说明，只采用类别灵感，不采用排名、海外旧价格或产品性能主张。照片册搜索没有解决是否有共同照片的问题，因此将它降为备选。小红书真实只读入口超时，无社区正文，三个方向仍需核对各自条件。",
+    "evidence_review": [
+      {
+        "ref": "https://independent-photo.com/zh-CN/news/the-best-gifts-for-photography-lovers/",
+        "decision": "used",
+        "basis_excerpt": "从书籍到有用的装备和配件",
+        "effect": "作品集进入候选并取代依赖共同照片的默认首选；摄影包保留作条件性备选。配件未采用，因为型号和已有物品未知。专题只提供灵感，不证明朋友偏好。"
+      }
+    ]
+  },
+  "avoid": [
+    "不因摄影兴趣就猜相机型号、已有设备或阅读习惯。",
+    "不公开展示照片，不安排公开惊喜，也不为了花满400元增加礼物。"
+  ],
+  "needs_confirmation": [
+    "朋友平时愿意翻纸质摄影作品集吗？这是目前最能改变首选的问题。"
+  ],
+  "card_message": "生日快乐。想给你留一点慢慢看的东西，也祝你拍到更多喜欢的画面。",
+  "budget_cap_yuan": 400,
+  "source_status": {
+    "web": {
+      "status": "ready",
+      "attempted": true,
+      "reason": "已执行开放搜索，读取摄影媒体原文；文章有商业合作说明，仅用作方向发现。"
+    },
+    "xiaohongshu": {
+      "status": "unavailable",
+      "attempted": false,
+      "reason": "本机健康端点能响应，但真实只读 MCP 调用超时；未执行成功的笔记搜索，也没有取得正文。"
+    }
+  },
+  "source_queries": [
+    {
+      "id": "web-photo-detail-1",
+      "source": "web",
+      "question_id": "fit",
+      "stage": "detail",
+      "query": "摄影爱好者 生日 礼物 推荐 照片册",
+      "tool": "web.search_query",
+      "checked_at": "2026-10-13T12:09:39.877304+00:00",
+      "status": "success",
+      "outcome": "照片册相关结果多为商业制作页面，没有确认用户有共同照片；不据此把照片册当作可直接准备的首选。"
+    },
+    {
+      "id": "web-photo-discover-1",
+      "source": "web",
+      "question_id": "discover",
+      "stage": "discovery",
+      "query": "摄影爱好者 礼物 推荐",
+      "tool": "web.search_query + web.open",
+      "checked_at": "2026-10-13T12:09:39.877304+00:00",
+      "status": "success",
+      "outcome": "读取摄影媒体礼物专题，发现作品集、摄影包与配件方向；只保留类别灵感，不采用其海外旧价格或商业排名。"
+    }
+  ],
+  "research_round": {
+    "version": 2,
+    "initial_primary": "",
+    "required_sources": [
+      "web"
+    ]
+  },
+  "research": {
+    "examples": [
+      {
+        "source": "web",
+        "ref": "https://independent-photo.com/zh-CN/news/the-best-gifts-for-photography-lovers/",
+        "title": "给摄影爱好者最好的礼物",
+        "query": "摄影爱好者 礼物 推荐",
+        "summary": "从书籍到有用的装备和配件",
+        "content_truncated": false,
+        "reader_link_status": "verified",
+        "publisher": "The Independent Photographer / Josh Bright",
+        "kind": "editorial",
+        "origin_url": "https://independent-photo.com/zh-CN/news/the-best-gifts-for-photography-lovers/",
+        "independence_key": "independent-photo-editorial"
+      }
+    ]
+  }
+}

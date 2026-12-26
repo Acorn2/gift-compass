@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>送礼建议 · Gift Compass</title><style>@@style@@
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14.1 2 8.1A5.1 5.1 0 0 1 12 6.6A5.1 5.1 0 0 1 22 8.1C22 14.1 14 19 12 21Z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10l7.5 3.5L14 21 21 3ZM10.5 13.5 21 3"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M10 5l-7 7 7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<header><div class="wrap nav"><button class="brand" data-do="recommend" aria-label="回到推荐">
+<svg viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M28 20C20 2 10 1 5 6-2 17 18 22 28 20ZM31 20C37 6 50-2 56 7 64 20 32 22 31 20ZM26 22C13 25 20 39 3 42L13 44C28 38 18 29 29 23M31 22C34 32 35 45 50 44L57 38C43 41 41 29 34 21M27 18Q30 16 34 18L33 23Q27 26 26 21Z"/><path d="M5 11Q11 8 23 19M54 11Q49 10 35 19" stroke-width="1.5"/></svg>Gift Compass</button>
+<nav class="top-links" aria-label="选礼"><button data-do="recommend">为你推荐</button><button data-do="wall">灵感墙</button></nav><div class="actions"><button id="showSaved" class="textbtn" data-do="saved"><svg class="ico"><use href="#heart"/></svg><span>已选</span><b id="count">0</b></button><button id="showShare" class="pill filled" data-do="share"><svg class="ico"><use href="#send"/></svg>分享预览</button></div></div></header>
+<div hidden><svg id="stampArt" class="stamp" viewBox="0 0 210 120" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-11 141 60)"><circle cx="141" cy="60" r="53" stroke-width="1.6"/><circle cx="141" cy="60" r="49.5" stroke-dasharray="2 2"/><circle cx="141" cy="60" r="35"/>
+<path id="arch" d="M100 60a41 41 0 1 1 82 0" stroke="none"/>
+<text font-family="Georgia,serif" font-weight="600" letter-spacing="2.4" fill="currentColor" stroke="none" font-size="10"><textPath href="#arch" startOffset="50%" text-anchor="middle">@@stamp@@</textPath></text>
+<path id="lower" d="M96 60a45 45 0 1 0 90 0" stroke="none"/>
+<text font-family="Georgia,serif" fill="currentColor" stroke="none" font-size="10" letter-spacing="3"><textPath href="#lower" startOffset="50%" text-anchor="middle">✧ FOR YOU ✧</textPath></text>
+<g stroke-width="2"><path d="M119 58Q141 49 163 58L164 75Q141 84 118 75ZM119 58C126 73 129 53 134 61Q141 74 147 60Q151 56 156 63Q161 68 163 58M114 75Q140 90 168 75M139 54V45L144 45V54M141 42C134 39 141 33 142 30Q149 39 141 42ZM122 39v10m-5-5h10m31-6v10m-5-5h10"/></g></g>
+<g stroke-width="1.7"><path d="M9 59C39 39 64 80 103 57M7 68C37 48 62 89 101 66M5 77C35 57 60 98 99 75M3 86C33 66 58 107 97 84"/></g></g></svg></div><main>
+<section class="wrap" id="gallery">
+<div id="editorial">
+ <div id="feature"></div>
+ <div class="other-title"><h2>什么时候，我会改选这两件？</h2><span class="line"></span></div>
+ <div aria-label="两套备选" class="twins" id="twins"></div>
+
+<div class="more-ideas"><div><h2>还没挑中？</h2><p></p></div><button data-do="more" class="pill">去看灵感墙 <svg class="ico"><use href="#arr"/></svg></button></div>
+<details class="preparation"><summary>预算分配、准备清单与注意事项</summary><div id="checklist"></div><button data-do="copyList" class="textbtn">@@checklist@@</button></details>
+<details class="research"><summary>查看推荐依据与检索记录</summary></details>
+<p class="fineprint">参考价见各件礼物的原始出处，预算为规划金额。仅分享导出的卡片，完整页面含私人选礼信息。</p>
+</div><div id="collection" hidden><div class="subnav"><button class="textbtn" data-do="recommend"><svg class="ico"><use href="#back"/></svg>回到推荐</button></div><div class="intro"><div><h1>礼物灵感墙</h1><p id="wallNote"></p></div><button class="textbtn" data-do="range" id="range"></button></div><div class="filters"><div class="categories" id="cats" aria-label="礼物分类"></div>
+<label class="order"><svg class="ico"><use href="#sort"/></svg><select id="sorter" aria-label="排列顺序"><option value="0">默认顺序</option><option value="1">价格从低到高</option><option value="-1">价格从高到低</option></select><svg class="ico"><use href="#drop"/></svg></label></div>
+<div id="wall" class="wall"></div>
+<div class="foot"><span>点开图片可查看详情和出处。</span><button class="textbtn" data-do="top">回到顶部 ↑</button></div></div>
+</section>
+<section hidden id="item" class="wrap"></section>
+<section hidden id="saved" class="wrap"></section>
+<section hidden id="share" class="wrap">
+<div class="subnav"><button class="textbtn" data-do="return"><svg class="ico"><use href="#back"/></svg>返回选礼</button><button class="textbtn" data-do="home">继续挑选 <svg class="ico"><use href="#arr"/></svg></button></div>
+<div class="share-grid">
+<div class="preview"><img id="postcard" alt="礼物卡片预览"><p>仅导出这张卡片 · 请确认留言和照片未透露价格</p></div>
+<div><div class="share-head"><h1>写一张礼物卡</h1><p id="shareIntro"></p></div>
+<div class="fields">
+<label>对方的称呼<input id="dear" maxlength="9" value="" autocomplete="off"></label>
+<label>你的署名<input id="from" maxlength="12" value="" autocomplete="off"></label>
+<label>想说的话<textarea rows="2" maxlength="58" id="message"></textarea></label>
+</div>
+<div class="editTitle"><span>每件礼物，配一句话</span><button data-do="adopt" id="adopt" hidden>选用这组示例</button></div>
+<div id="edit"></div>
+<div class="save"><button class="pill filled" id="downloadCard" data-do="save"><svg class="ico"><use href="#download"/></svg>保存高清图片</button><button class="pill" data-do="copy" id="copy">复制图片</button></div>
+</div></div></section>
+</main>
+<div class="tray" hidden id="tray"></div><div id="toast" role="status" hidden></div>
+
+@@reading@@@@audit@@
+<script id="data" type="application/json">@@data@@</script>
+<script>@@script@@</script>
+</body></html>

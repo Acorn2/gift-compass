@@ -1,0 +1,33 @@
+{
+  "name": "gift-compass",
+  "version": "0.1.0",
+  "description": "A portable gift-planning skill for thoughtful, culturally aware gift direction planning.",
+  "author": {
+    "name": "Hresh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gifts",
+    "planning",
+    "礼物",
+    "送礼",
+    "中国礼仪"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Gift Planning",
+    "shortDescription": "Plan thoughtful and practical gift directions",
+    "longDescription": "Plan a small set of explainable gift directions from relationship, occasion, budget, preferences, timing, and cultural constraints.",
+    "developerName": "Hresh",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Plan three gift directions for this situation.",
+      "Help me avoid awkward or culturally risky gifts.",
+      "Refine this gift plan for a lower budget."
+    ]
+  }
+}

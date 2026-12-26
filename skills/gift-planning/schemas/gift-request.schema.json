@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gift-request.schema.json",
+  "title": "Gift Planning Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipient_relation"
+  ],
+  "properties": {
+    "recipient_relation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occasion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gift_purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget_range": {
+      "type": "string"
+    },
+    "time_available": {
+      "type": "string"
+    },
+    "location_context": {
+      "type": "string"
+    },
+    "recipient_profile": {
+      "type": "string"
+    },
+    "known_preferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gift_ideas": {"type":"array","items":{"type":"string","minLength":1}},
+    "previous_gifts": {"type":"array","items":{"type":"string","minLength":1}},
+    "excluded_gifts": {"type":"array","items":{"type":"string","minLength":1}},
+    "avoidances": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "style_preference": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_requested": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "xiaohongshu",
+          "smzdm",
+          "liwushuo",
+          "zhihu",
+          "weibo",
+          "official",
+          "douban",
+          "bilibili"
+        ]
+      }
+    }
+  }
+}

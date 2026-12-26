@@ -1,0 +1,15 @@
+--- a/mcp_server.go
++++ b/mcp_server.go
+@@ -138,2 +138,2 @@
+-	// 注册所有工具
+-	registerTools(server, appServer)
++	// Modified by Gift Compass: register only the three research tools.
++	registerGiftTools(server, appServer)
+--- a/main.go
++++ b/main.go
+@@ -28,0 +29,5 @@
++	os.Unsetenv("AUTH_TOKEN")
++	// Modified by Gift Compass: validate before starting any browser setup.
++	if !giftLocalConfig(port, token) {
++		logrus.Fatal("Gift Compass requires loopback and local authentication")
++	}

@@ -1,0 +1,44 @@
+.DS_Store
+.idea/
+.gift-research/
+.tmp/
+.runtime/
+__pycache__/
+*.pyc
+
+# Local deliverables, research inputs and design drafts
+/reports/
+/gift-compass.zip
+/output/
+/outputs/
+/designs/
+/docs/travel-planning-adaptation.md
+/docs/gift-planning-skill-design.md
+/assets/
+/request.json
+/initial-brief.json
+/keyword-plan.json
+/agenda.json
+/research.json
+/brief.json
+/recommendation.json
+/*.html
+/*.pdf
+
+# Local service state and credentials
+.env
+.env.*
+!.env.example
+cookies.json
+service-auth.json
+*.pem
+*.key
+credentials.json
+*.log
+
+# Local tools
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.vscode/

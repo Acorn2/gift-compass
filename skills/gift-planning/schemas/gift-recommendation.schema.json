@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gift-recommendation.schema.json",
+  "title": "Model-authored Gift Recommendation v2",
+  "type": "object",
+  "required": ["version", "request", "headline", "decision_status", "primary", "alternatives", "decision", "avoid", "needs_confirmation", "card_message"],
+  "properties": {
+    "version": {"const": 2},
+    "request": {"type": "object"},
+    "headline": {"type": "string", "minLength": 1},
+    "decision_status": {"enum": ["ready", "provisional"]},
+    "primary": {"$ref": "#/$defs/option"},
+    "alternatives": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/option"}},
+    "decision": {
+      "type": "object",
+      "required": ["why_primary", "evidence_review"],
+      "properties": {
+        "why_primary": {"type": "string", "minLength": 20},
+        "evidence_review": {"type": "array", "items": {"$ref": "#/$defs/evidenceReview"}}
+      }
+    },
+    "avoid": {"type": "array", "items": {"type": "string"}},
+    "needs_confirmation": {"type": "array", "items": {"type": "string"}},
+    "card_message": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "required": ["name", "items", "total_budget_yuan", "why_fit", "best_for", "conditions", "preparation", "risks"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}},
+        "total_budget_yuan": {"type": "integer", "minimum": 0},
+        "why_fit": {"type": "string", "minLength": 12},
+        "best_for": {"type": "string", "minLength": 12},
+        "conditions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "preparation": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "risks": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["name", "quantity", "role", "budget_yuan"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "quantity": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "budget_yuan": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidenceReview": {
+      "type": "object",
+      "required": ["ref", "decision", "effect"],
+      "properties": {
+        "ref": {"type": "string"},
+        "decision": {"enum": ["used", "considered"]},
+        "basis_source": {"enum": ["text", "image_observation"]},
+        "basis_excerpt": {"type": "string", "minLength": 10, "maxLength": 120},
+        "effect": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

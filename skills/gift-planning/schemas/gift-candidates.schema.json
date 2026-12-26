@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gift research candidates",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "family", "name"],
+    "anyOf": [
+      {"required":["reject_reason"]},
+      {"required":["category","read_ids","price_read_id","price_kind","price_yuan","price_excerpt","photos","hook","why","condition","give","risk","note"]}
+    ],
+    "dependentRequired": {"brand":["model"],"model":["brand"]},
+    "properties": {
+      "id":{"$ref":"#/$defs/text"}, "name":{"$ref":"#/$defs/text"}, "family":{"$ref":"#/$defs/text"},
+      "brand":{"$ref":"#/$defs/text"}, "model":{"$ref":"#/$defs/text"}, "category":{"$ref":"#/$defs/text"},
+      "anchor":{"$ref":"#/$defs/text"}, "reject_reason":{"$ref":"#/$defs/text"},
+      "read_ids":{"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1},
+      "price_read_id":{"$ref":"#/$defs/text"}, "price_kind":{"enum":["listed","historical","presale"]},
+      "price_yuan":{"type":"number","exclusiveMinimum":0}, "price_excerpt":{"$ref":"#/$defs/text"},
+      "photos":{"type":"array","minItems":1,"items":{"type":"object","required":["file","read_id"],
+        "properties":{"file":{"$ref":"#/$defs/text"},"read_id":{"$ref":"#/$defs/text"}}}},
+      "hook":{"$ref":"#/$defs/text"}, "why":{"$ref":"#/$defs/text"}, "condition":{"$ref":"#/$defs/text"},
+      "give":{"$ref":"#/$defs/text"}, "risk":{"$ref":"#/$defs/text"}, "note":{"type":"string","minLength":1,"maxLength":35}
+    }
+  },
+  "$defs":{"text":{"type":"string","minLength":1}}
+}

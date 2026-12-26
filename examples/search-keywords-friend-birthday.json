@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "mode": "personalized",
+  "request_fingerprint": "196a4c227836a76f39b2ba6ea82766c93654c5895603b9e3b56adfa3fa3e9519",
+  "keywords": [
+    {
+      "id": "photo-interest",
+      "question_id": "discover",
+      "stage": "discovery",
+      "query": "摄影爱好者生日礼物",
+      "rationale": "摄影是明确兴趣，生日是当前场合；发现不依赖未知器材型号的方向。",
+      "input_fields": [
+        "known_preferences",
+        "occasion"
+      ],
+      "channels": [
+        "web",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "id": "low-key-friend",
+      "question_id": "discover",
+      "stage": "discovery",
+      "query": "朋友生日低调实用礼物",
+      "rationale": "多年朋友、偏低调实用且不希望公开惊喜，查适合私下交付的表达。",
+      "input_fields": [
+        "recipient_relation",
+        "occasion",
+        "known_preferences"
+      ],
+      "channels": [
+        "web",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "id": "keepsake",
+      "question_id": "discover",
+      "stage": "discovery",
+      "query": "有纪念感的朋友生日礼物",
+      "rationale": "用户希望带一点纪念感，但未提供共同照片；开放查找不同表达，不先假定素材存在。",
+      "input_fields": [
+        "occasion",
+        "style_preference"
+      ],
+      "channels": [
+        "web",
+        "xiaohongshu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "recipient_relation": "家人",
+  "occasion": "节日探望",
+  "gift_purpose": "表达关心和陪伴",
+  "budget_range": "200-500元",
+  "time_available": "一周",
+  "location_context": "中国大陆",
+  "recipient_profile": "生活规律，偏好简单实用",
+  "known_preferences": ["散步", "家庭相处"],
+  "avoidances": ["食品", "酒", "香水", "可能引发过敏的内容"],
+  "style_preference": ["实用", "体验型", "低调"]
+}

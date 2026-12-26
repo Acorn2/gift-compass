@@ -1,0 +1,12 @@
+{
+  "recipient_relation": "关系亲近的朋友",
+  "occasion": "生日",
+  "gift_purpose": "预算有限但希望显得用心",
+  "budget_range": "不超过100元",
+  "time_available": "五天",
+  "location_context": "中国大陆",
+  "recipient_profile": "喜欢回忆和手写表达",
+  "known_preferences": ["共同经历", "手写卡片"],
+  "avoidances": ["不希望对方有回礼压力"],
+  "style_preference": ["个性化", "低预算", "仪式感"]
+}

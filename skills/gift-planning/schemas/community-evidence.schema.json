@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "community-evidence.schema.json",
+  "title": "Community Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "source_type",
+    "query",
+    "retrieved_at",
+    "summary",
+    "evidence_kind",
+    "confidence"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "community",
+        "official",
+        "search"
+      ]
+    },
+    "query": {
+      "type": "string"
+    },
+    "content_ref": {
+      "type": "string"
+    },
+    "detail_status": {
+      "enum": ["verified", "search_only"]
+    },
+    "title": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "content_truncated": {"type": "boolean"},
+    "publisher": {"type": "string"},
+    "kind": {"enum": ["official", "editorial", "community", "product"]},
+    "origin_url": {"type": "string"},
+    "independence_key": {"type": "string"},
+    "image_count": {"type": "integer", "minimum": 0},
+    "media_type": {"enum": ["image", "video", "text"]},
+    "visual_review": {
+      "type": "object",
+      "required": ["status", "reviewed_indices", "summary"],
+      "properties": {
+        "status": {"enum": ["pending", "reviewed", "unavailable"]},
+        "reviewed_indices": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "summary": {"type": "string"},
+        "checked_at": {"type": "string"},
+        "tool": {"type": "string"}
+      }
+    },
+    "relevance": {"type": "string"},
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_kind": {
+      "enum": [
+        "user_provided",
+        "official_fact",
+        "community_experience",
+        "opinion",
+        "trend",
+        "inference"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "needs_recheck": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

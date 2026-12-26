@@ -1,0 +1,12 @@
+{
+  "recipient_relation": "喜欢摄影的朋友",
+  "occasion": "生日",
+  "gift_purpose": "支持并加深对方的兴趣",
+  "budget_range": "300-800元",
+  "time_available": "十天",
+  "location_context": "中国大陆",
+  "recipient_profile": "有持续摄影习惯，设备情况未知",
+  "known_preferences": ["摄影", "城市观察"],
+  "avoidances": ["避免重复购买已有设备"],
+  "style_preference": ["兴趣加深", "实用升级"]
+}
