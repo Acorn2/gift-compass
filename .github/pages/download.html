@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载生日选物册 · Gift Compass</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; padding: 24px; min-height: 100svh; display: grid; place-items: center;
+      background: #faf7f1; color: #312921; font: 16px/1.75 system-ui, sans-serif }
+    main { width: min(100%, 30rem); border-block: 1px solid #dacdc1; padding-block: 2rem }
+    header { display: flex; align-items: center; gap: .6rem; color: #99293d; font: bold 1.25rem Georgia, serif }
+    h1 { font: 600 clamp(1.7rem, 7vw, 2.25rem)/1.3 "Songti SC", serif; margin: 1.2rem 0 .8rem }
+    p { margin: 0 0 1.5rem; color: #64564b }
+    a { color: #92263a; text-underline-offset: .25em }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 1.5rem }
+    #save { background: #99293d; color: white; padding: .7rem 1.4rem; border-radius: 2rem; text-decoration: none; font-weight: 600 }
+    #save:hover { background: #7d1830 }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C2 8 4 1 8 3q2 1 4 5C22 8 20 1 16 3q-2 1-4 5Z"/>
+      </svg>
+      Gift Compass
+    </header>
+    <h1>下载生日选物册</h1>
+    <p>如果下载没有自动开始，请点下方按钮。保存后，用浏览器打开 <strong>gift-compass.html</strong>，断网也能挑礼物、做分享卡。</p>
+    <nav aria-label="下载方式">
+      <a id="save" href="./index.html" download="gift-compass.html">下载 HTML</a>
+      <a href="./gift-compass.zip" download>下载 ZIP 压缩包</a>
+    </nav>
+    <a href="./">在线体验选物册 →</a>
+  </main>
+  <script>document.getElementById('save').click()</script>
+</body>
+</html>

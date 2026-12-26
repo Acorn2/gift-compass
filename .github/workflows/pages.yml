@@ -1,0 +1,52 @@
+name: 发布生日选物册
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - examples/girlfriend-birthday/gift-compass.html
+      - .github/pages/download.html
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 只打包公开示例和下载页
+        run: |
+          mkdir _site
+          sample=examples/girlfriend-birthday/gift-compass.html
+          test -s "$sample" && test ! -L "$sample" || exit 1
+          cp "$sample" _site/index.html
+          cp .github/pages/download.html _site/download.html
+          zip -Xj _site/gift-compass.zip "$sample"
+          unzip -p _site/gift-compass.zip gift-compass.html | cmp - _site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

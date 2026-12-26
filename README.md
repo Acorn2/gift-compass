@@ -2,7 +2,7 @@
 
 **一个帮你决定送什么、怎么送的中文 AI Skill。** 告诉它送给谁、什么场合、预算多少，它会查找真实案例和实物资料，做成一本可以离线打开的礼物选物册。首页先给出一个首选，再告诉你什么情况下更适合另外两件。
 
-**[打开生日选物册](examples/girlfriend-birthday/gift-compass.html)** · [快速开始](#快速开始) · [提问示例](#提问示例) · [选物册示例](#选物册示例) · [接入小红书](#接入小红书)
+**[在线体验选物册](https://acorn2.github.io/gift-compass/)** · [下载单文件 HTML](https://acorn2.github.io/gift-compass/download.html) · [快速开始](#快速开始) · [提问示例](#提问示例) · [选物册示例](#选物册示例) · [接入小红书](#接入小红书)
 
 > 女朋友过生日，预算 1500 元。暂时没有其他线索，想送一件实物。
 
@@ -14,11 +14,13 @@
 
 只用浏览器即可体验，无需 Python、AI 工具或小红书账号。
 
-1. [下载单文件 HTML](https://github.com/Acorn2/gift-compass/raw/refs/heads/main/examples/girlfriend-birthday/gift-compass.html)（约 3.8 MB），保存后双击打开。已下载仓库的读者可以直接打开 `examples/girlfriend-birthday/gift-compass.html`。如果 GitHub 显示源码，点 **Download raw file**，保留 `.html` 后缀。
+1. [在线体验选物册](https://acorn2.github.io/gift-compass/)，先看首选和两个备选，看看哪些细节会改变推荐。
 2. 点「详情与出处」看花瓶要不要另买，返回推荐页后试试「已有同类，换一个」。想自己挑，进入「灵感墙」浏览 12 件礼物。
 3. 点爱心选 1～4 件，打开「分享预览」，改一句祝福，点「保存高清图片」导出 PNG。
 
-图片、样式和交互都在同一个文件里。交互需要浏览器允许 JavaScript，关闭脚本仍能阅读和打印。只有点开外部出处时才需要联网。
+**想离线使用？** [下载单文件 HTML](https://acorn2.github.io/gift-compass/download.html)（约 3.8 MB），双击打开即可。如果浏览器限制自动下载，可手动点击「下载 HTML」，或[下载 ZIP 压缩包](https://acorn2.github.io/gift-compass/gift-compass.zip)后解压。已下载仓库的读者可直接打开 `examples/girlfriend-birthday/gift-compass.html`。
+
+图片、样式和交互都在同一个文件里。离线打开时，只有查看外部出处需要联网。关闭 JavaScript 后仍能阅读和打印。
 
 > 示例和截图来自同一次实际研究。[查看当时的输入](examples/girlfriend-birthday/request.json)。当时读取第二篇小红书笔记详情超时，完整图文参考未达标，保留了「暂定方案」标记。示例已去掉原始检索日志，价格为当时记录，部分是历史价格。
 
@@ -62,7 +64,7 @@ python3 --version
 
 ### 4. 打开报告
 
-按 AI 返回的路径打开 HTML。默认报告放在 `reports/<task-id>/`，研究资料放在 `.gift-research/<task-id>/`。两个目录均已被 Git 忽略。每次研究的候选可能不同，想看上面的原版结果可直接打开[随仓库提供的示例](examples/girlfriend-birthday/gift-compass.html)。
+按 AI 返回的路径打开 HTML。默认报告放在 `reports/<task-id>/`，研究资料放在 `.gift-research/<task-id>/`。两个目录均已被 Git 忽略。每次研究的候选可能不同，想看上面的原版结果，可直接[在线体验选物册](https://acorn2.github.io/gift-compass/)。
 
 **发给对方时只分享导出的 PNG。** 完整 HTML 可能包含预算、偏好和研究记录。Gift Compass 不会自动发送、下单或提供店铺和购买链接。详见[隐私说明](PRIVACY.md)。
 
@@ -136,7 +138,7 @@ python3 --version
 
 </details>
 
-[打开完整选物册文件](examples/girlfriend-birthday/gift-compass.html) · [查看示例输入](examples/girlfriend-birthday/request.json)
+[在线体验选物册](https://acorn2.github.io/gift-compass/) · [下载单文件 HTML](https://acorn2.github.io/gift-compass/download.html) · [查看示例输入](examples/girlfriend-birthday/request.json)
 
 ## 检索与筛选
 

@@ -37,3 +37,9 @@ PY
 ## 发布前
 
 只从经过检查的提交生成源码包，例如 `git archive --format=zip --output=gift-compass.zip HEAD`。不要直接打包工作目录。核对归档内的许可证、第三方声明、插件清单、Skill、测试和示例，确认不含私人报告、设计草稿、运行目录或登录资料。若另行分发二进制文件，请单独核对实际打包的依赖及其许可。
+
+## 更新在线示例
+
+GitHub Pages 使用 GitHub Actions 部署。更新 `main` 上的 [公开示例](examples/girlfriend-birthday/gift-compass.html)、[下载页](.github/pages/download.html) 或 [部署工作流](.github/workflows/pages.yml) 后会自动发布。站点仅包含示例首页、下载页和单文件 ZIP。替换示例前请检查内嵌图片、个人资料和来源链接，切勿直接发布私人报告。
+
+发布后，从 README 打开在线选物册并导出一张分享卡。分别检查 HTML 下载和 ZIP 内的 `gift-compass.html` 与仓库示例内容一致。
