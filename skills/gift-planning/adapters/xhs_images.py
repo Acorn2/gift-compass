@@ -40,12 +40,30 @@ def image_url(row):
     return approved_url(row.get("urlDefault")) or approved_url(row.get("urlPre"))
 
 
+CA_BUNDLE_CANDIDATES = (
+    "/etc/ssl/cert.pem",
+    "/etc/ssl/certs/ca-certificates.crt",
+    "/etc/pki/tls/certs/ca-bundle.crt",
+)
+
+
+def _ssl_context():
+    ca_file = os.getenv("GIFT_COMPASS_CA_FILE")
+    if ca_file:
+        return ssl.create_default_context(cafile=ca_file)
+    context = ssl.create_default_context()
+    if not context.get_ca_certs():
+        for candidate in CA_BUNDLE_CANDIDATES:
+            if Path(candidate).is_file():
+                context.load_verify_locations(cafile=candidate)
+                break
+    return context
+
+
 def fetch_image(url, timeout=15):
     if not approved_url(url):
         raise ValueError("unapproved image source")
-    context = ssl.create_default_context()
-    if not context.get_ca_certs():
-        context.load_verify_locations(cafile="/etc/ssl/cert.pem")
+    context = _ssl_context()
     opener = build_opener(NoRedirect(), HTTPSHandler(context=context))
     request = Request(approved_url(url), headers={"Accept": "image/*", "Referer": "https://www.xiaohongshu.com/"})
     try:

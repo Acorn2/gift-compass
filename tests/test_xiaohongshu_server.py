@@ -49,6 +49,9 @@ class XiaohongshuReadOnlyServerTest(unittest.TestCase):
             [tool["name"] for tool in responses[1]["result"]["tools"]],
             ["search_gift_examples", "read_gift_example", "read_gift_images", "research_gift_examples"],
         )
+        self.assertTrue(all(tool.get("annotations", {}).get("readOnlyHint") is True for tool in responses[1]["result"]["tools"]))
+        ping = server.handle_request({"jsonrpc": "2.0", "id": 9, "method": "ping", "params": {}})
+        self.assertEqual(ping, {"jsonrpc": "2.0", "id": 9, "result": {}})
 
     def test_tool_returns_only_normalized_evidence(self) -> None:
         class FakeAdapter:

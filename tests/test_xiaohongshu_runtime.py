@@ -79,9 +79,11 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.client.calls, ["check_login_status", "search_feeds", "get_feed_detail"])
 
     def test_duplicate_results_do_not_trigger_duplicate_details(self):
-        _, rows = self.adapter.collect_queries(["生日", "礼物"])
+        with patch("time.sleep") as sleep:
+            _, rows = self.adapter.collect_queries(["生日", "礼物"])
         self.assertEqual(len(rows), 1)
         self.assertEqual(self.client.calls.count("get_feed_detail"), 1)
+        self.assertEqual(sleep.call_count, 1)
 
     def test_failed_responses_clear_ready_state_and_hide_raw_errors(self):
         for reply, code in [

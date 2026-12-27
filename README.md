@@ -165,7 +165,7 @@ python3 tools/xiaohongshu-mcp/setup.py status
 
 已有旧版服务时，先用 `python3 tools/xiaohongshu-mcp/setup.py stop` 停止原服务，再按顺序安装新版并启动。升级保留原登录目录，登录仍有效时跳过 `login`。仅更新源码不会替换正在运行的服务。
 
-运行 `login` 时请本人扫码。启动成功后，在 AI 工具中启用或重新加载 [.mcp.json](.mcp.json) 里的 `gift-xiaohongshu`。如果工具需要手动登记 stdio 服务，请将工作目录设为仓库根目录，启动命令填 `python3 ./tools/xiaohongshu-mcp/readonly_server.py`。
+运行 `login` 时请本人扫码。若本机同时安装其他基于 `xiaohongshu-mcp` 的工具，请勿用同一小红书账号在多个独立目录分别扫码或并发检索（易互相顶号触发风控），详见 [小红书只读服务与故障排查](docs/xiaohongshu.md)。启动成功后，在 AI 工具中启用或重新加载 [.mcp.json](.mcp.json) 里的 `gift-xiaohongshu`。如果工具需要手动登记 stdio 服务，请将工作目录设为仓库根目录，启动命令填 `python3 ./tools/xiaohongshu-mcp/readonly_server.py`。
 
 - `status` 只检查本机服务。看到 `ready` 表示服务已启动。必要时用 `python3 tools/xiaohongshu-mcp/setup.py check-login` 在线确认登录状态。
 - 遇到验证、限流或暂停，先停止请求。用 `python3 tools/xiaohongshu-mcp/setup.py diagnostics` 查看本地记录，不要并发重试。

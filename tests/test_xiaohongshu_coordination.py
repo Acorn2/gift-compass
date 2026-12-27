@@ -119,7 +119,7 @@ class CoordinationTests(unittest.TestCase):
                 _, cards = worker.discover(f"关键词{i}", run_id=RUN)
                 result, _ = worker.read_candidate(cards[0]["candidate_id"], run_id=RUN)
                 self.assertEqual(result["detail_failures"], i + 1)
-            sleep.assert_called_once_with(1)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list], [3.0, 2.0])
         self.assertEqual(result["code"], "detail_failure_limit")
         self.assertEqual(result["last_error"], "note_unavailable")
         before = list(self.client.calls)
@@ -132,11 +132,12 @@ class CoordinationTests(unittest.TestCase):
         progress = next((self.home / "state/progress").glob("*.json"))
         self.assertNotRegex(progress.read_text(), "关键词|private|id0|id1|note1|xsec")
         self.assertEqual(progress.stat().st_mode & 0o777, 0o600)
+        self.assertEqual((self.home / "state/last-search.json").stat().st_mode & 0o777, 0o600)
 
     def test_success_resets_failures_cache_does_not_count_or_sleep(self):
         worker = self.worker()
         success = self.client.detail
-        with patch("time.sleep") as sleep:
+        with patch("time.monotonic", return_value=100), patch("time.sleep") as sleep:
             for i, reply in enumerate((RuntimeError("note_not_found"), success, RuntimeError("note_not_found"))):
                 self.client.search["feeds"][0]["id"] = f"id{i}"
                 self.client.detail = reply
@@ -144,9 +145,11 @@ class CoordinationTests(unittest.TestCase):
                 status, _ = worker.read_candidate(cards[0]["candidate_id"])
                 self.assertEqual(status["detail_failures"], 0 if i == 1 else 1)
                 if i == 1:
+                    cached_search, _ = worker.discover(str(i))
+                    self.assertFalse(cached_search["network_called"])
                     cached, _ = worker.read_candidate(cards[0]["candidate_id"])
                     self.assertFalse(cached["network_called"])
-            self.assertEqual(sleep.call_count, 2)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list], [3.0, 2.0, 3.0, 2.0])
             self.assertEqual(self.client.calls.count("check_login_status"), 1)
 
     def test_image_limit_stops_at_first_error_and_preserves_first_file(self):

@@ -138,6 +138,28 @@ class XiaohongshuSetupTest(unittest.TestCase):
                 setup.stop(Namespace())
             kill.assert_not_called()
 
+    def test_start_timeout_terminates_process_and_cleans_state(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            state = Path(home) / "state"
+            auth = state / "service-auth.json"
+            pid_file = state / "service.pid"
+            with (patch.multiple(setup, STATE_DIR=state, AUTH_FILE=auth,
+                                 PID_FILE=pid_file, COOKIE_FILE=state / "cookies.json"),
+                  patch.object(setup, "_health", return_value=False),
+                  patch.object(setup, "_verified", return_value=True),
+                  patch.object(setup, "_managed_process_matches", return_value=False),
+                  patch.object(setup.time, "monotonic", side_effect=[0.0, 10.0]),
+                  patch.object(setup.subprocess, "Popen") as launch):
+                proc = launch.return_value
+                proc.pid = 456
+                proc.poll.return_value = None
+                with self.assertRaises(setup.SetupError):
+                    setup.start(Namespace(timeout=5))
+                proc.terminate.assert_called_once()
+                proc.wait.assert_called_once()
+                self.assertFalse(pid_file.exists())
+                self.assertFalse(auth.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

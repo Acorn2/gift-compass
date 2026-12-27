@@ -50,6 +50,7 @@ IMAGE_TOOL = {
 }
 RUN_ID = r"^[a-f0-9]{64}$"
 for tool in (SEARCH_TOOL, READ_TOOL, IMAGE_TOOL, TOOL):
+    tool["annotations"] = {"readOnlyHint": True}
     tool["inputSchema"]["properties"]["run_id"] = {
         "type": "string", "pattern": RUN_ID,
         "description": "Use the same initial agenda_id throughout one research run, including resume.",
@@ -85,6 +86,8 @@ def handle_request(
     params = request.get("params") or {}
     if not isinstance(params, dict):
         return _error(request_id, -32602, "invalid params")
+    if method == "ping":
+        return _response(request_id, {})
     if method == "initialize":
         return _response(request_id, {
             "protocolVersion": params.get("protocolVersion", "2025-03-26"),

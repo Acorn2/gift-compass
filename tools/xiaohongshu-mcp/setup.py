@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import json
 import os
 import platform
@@ -25,7 +26,7 @@ import build_runtime
 
 sys.path.insert(0, str(PROJECT_ROOT / "skills/gift-planning"))
 from adapters.xhs_core.xhs_client import NoRedirect
-from adapters.xhs_core.storage import write_json
+from adapters.xhs_core.storage import atomic_write, write_json
 
 LOCK = build_runtime.load_lock()
 VERSION = LOCK["version"]
@@ -100,6 +101,19 @@ def _secure_state() -> None:
                 path.chmod(0o600)
             except OSError:
                 pass
+
+
+@contextmanager
+def _lifecycle_lock():
+    _secure_state()
+    lock_path = STATE_DIR / "lifecycle.lock"
+    if lock_path.is_symlink():
+        raise SetupError("生命周期锁文件不能是符号链接")
+    import fcntl
+    descriptor = os.open(lock_path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, "rb") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
 
 
 def _health(timeout: float = 2.0) -> bool:
@@ -289,21 +303,31 @@ def start(args: argparse.Namespace) -> dict[str, Any]:
         start_new_session=True,
         umask=0o077,
     )
+    ready = False
     try:
-        PID_FILE.write_text(f"{process.pid}\n", encoding="utf-8")
+        atomic_write(PID_FILE, f"{process.pid}\n".encode("utf-8"))
         write_json(AUTH_FILE, {"endpoint": f"{BASE_URL}/mcp", "key": environment["AUTH_TOKEN"]})
-    except OSError:
-        process.terminate()
-        raise
-    deadline = time.monotonic() + args.timeout
-    while time.monotonic() < deadline:
-        if process.poll() is not None:
+        deadline = time.monotonic() + args.timeout
+        while time.monotonic() < deadline:
+            if process.poll() is not None:
+                raise SetupError(f"xiaohongshu-mcp 启动失败（exit {process.returncode}）")
+            if _health():
+                result = status(args)
+                ready = True
+                return result
+            time.sleep(0.5)
+        raise SetupError(f"服务在 {args.timeout} 秒内未就绪，请检查端口与本机浏览器")
+    finally:
+        if not ready:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
+            PID_FILE.unlink(missing_ok=True)
             AUTH_FILE.unlink(missing_ok=True)
-            raise SetupError(f"xiaohongshu-mcp 启动失败（exit {process.returncode}）")
-        if _health():
-            return status(args)
-        time.sleep(0.5)
-    raise SetupError(f"服务在 {args.timeout} 秒内未就绪，请检查端口与本机浏览器")
 
 
 def stop(_: argparse.Namespace) -> dict[str, Any]:
@@ -370,7 +394,11 @@ def parser() -> argparse.ArgumentParser:
 def main() -> int:
     args = parser().parse_args()
     try:
-        result = args.handler(args)
+        if args.command in {"install", "start", "stop", "login"}:
+            with _lifecycle_lock():
+                result = args.handler(args)
+        else:
+            result = args.handler(args)
         output(result)
         return 1 if args.command in {"check-login", "resume-account"} and result["status"] != "ready" else 0
     except (RuntimeError, OSError, subprocess.CalledProcessError) as error:

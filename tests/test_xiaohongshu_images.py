@@ -97,6 +97,27 @@ class XiaohongshuImagesTest(unittest.TestCase):
             'name': 'read_gift_images', 'arguments': {'content_ref': 'x', 'indices': [True]}}})
         self.assertEqual(invalid['error']['code'], -32602)
 
+    def test_ssl_context_falls_back_across_platform_ca_bundles(self):
+        import xhs_images
+
+        class FakeContext:
+            def __init__(self):
+                self.loaded = []
+            def get_ca_certs(self):
+                return []
+            def load_verify_locations(self, *, cafile=None):
+                self.loaded.append(cafile)
+
+        fake = FakeContext()
+        with tempfile.TemporaryDirectory() as directory:
+            linux_ca = Path(directory) / 'ca-certificates.crt'
+            linux_ca.write_text('fixture')
+            with patch.dict('os.environ', {}, clear=False), \
+                 patch.object(xhs_images.ssl, 'create_default_context', return_value=fake), \
+                 patch.object(xhs_images, 'CA_BUNDLE_CANDIDATES', (str(Path(directory) / 'missing.pem'), str(linux_ca))):
+                xhs_images._ssl_context()
+        self.assertEqual(fake.loaded, [str(linux_ca)])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -15,7 +15,7 @@ This is an unofficial integration and does not claim that Xiaohongshu endorses o
 
 ## Gift Compass integration
 
-Read-only components adapted from `xiaohongshu-search-skill` at `08ac468d15cfc6e6b5b2c35cb9a5cfe0d8c18ca6` include the MCP client, locking, deadline, private file and image helpers, the build recipe, the search patch and its tests. Gift Compass uses a project-local runtime, an allowlist of three upstream tools, a single search attempt, private history without credentials, and explicit pause recovery. The search overlay distinguishes visible verification, device and frequency signals. The source CLI, its credentials and its token caches are excluded. Coordination with a local installation uses only the research lock and compatible pause markers. Counts and sanitized research history remain local to Gift Compass.
+Read-only components adapted from the author's companion read-only search implementation include the MCP client, locking, deadline, private file and image helpers, the build recipe, the search patch and its tests. Gift Compass uses a project-local runtime, an allowlist of three upstream tools, a single search attempt, private history without credentials, and explicit pause recovery. The search overlay distinguishes visible verification, device and frequency signals. The source CLI, its credentials and its token caches are excluded. Coordination with a local installation uses only the research lock and compatible pause markers. Counts and sanitized research history remain local to Gift Compass.
 
 ## Scope and modifications
 

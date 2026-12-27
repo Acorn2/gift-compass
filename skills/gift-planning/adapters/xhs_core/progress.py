@@ -10,6 +10,9 @@ from .storage import read_private_json, write_json
 from .xhs_client import MESSAGES, STOP_STATES, TOOLS, XhsError
 
 DETAIL = "get_feed_detail"
+SEARCH = "search_feeds"
+DETAIL_MIN_INTERVAL = 2.0
+SEARCH_MIN_INTERVAL = 3.0
 OPERATIONS = TOOLS | {"read_images", "probe"}
 TERMINAL = STOP_STATES | {"mcp_auth_failed", "mcp_access_denied", "image_access_denied",
                           "request_timeout", "task_timeout"}
@@ -26,6 +29,7 @@ class Progress:
         root.mkdir(mode=0o700, exist_ok=True)
         self.path = root / (digest([runtime.endpoint, run_id]) + ".json")
         self.last_detail = runtime.state / "last-detail.json"
+        self.last_search = runtime.state / "last-search.json"
         self.data = {"calls": {}, "failures": 0, "stop": "", "last_error": ""}
         if self.path.exists() and time.time() - self.path.stat().st_mtime < RETENTION:
             record = read_private_json(self.path)
@@ -46,21 +50,23 @@ class Progress:
         if self.data["stop"]:
             raise XhsError(self.data["stop"])
 
-    def _wait_for_detail(self):
-        if self.last_detail.exists():
-            last = read_private_json(self.last_detail)
+    def _wait_interval(self, path, minimum):
+        if path.exists():
+            last = read_private_json(path)
             if type(last) not in (int, float):
-                raise ValueError("invalid detail timestamp")
+                raise ValueError("invalid pacing timestamp")
             # Monotonic time is shared across local workers, but resets on reboot.
             elapsed = time.monotonic() - last
-            if 0 <= elapsed < 1:
-                time.sleep(1 - elapsed)
+            if 0 <= elapsed < minimum:
+                time.sleep(minimum - elapsed)
 
     @contextmanager
     def attempt(self, operation, calls):
         self.check()
-        if operation == DETAIL:
-            self._wait_for_detail()
+        if operation == SEARCH:
+            self._wait_interval(self.last_search, SEARCH_MIN_INTERVAL)
+        elif operation == DETAIL:
+            self._wait_interval(self.last_detail, DETAIL_MIN_INTERVAL)
         calls.append(operation)
         totals = self.data["calls"]
         totals[operation] = totals.get(operation, 0) + 1
@@ -81,6 +87,8 @@ class Progress:
             if operation == DETAIL:
                 self.data["failures"] = 0
         finally:
-            if operation == DETAIL:
+            if operation == SEARCH:
+                write_json(self.last_search, time.monotonic())
+            elif operation == DETAIL:
                 write_json(self.last_detail, time.monotonic())
             write_json(self.path, self.data)
